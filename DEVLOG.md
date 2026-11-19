@@ -4,6 +4,33 @@ What changed and *why*. Status lives in OpenProject, never here.
 
 ---
 
+## 2026-11-16 — the pixel grid downscale feature (#350): the true-size wanderer still does not fit
+
+The owner compared the four versions and picked **grid, true size**. At pitch 5.65 the
+wanderer is 39×84 art px, too tall for 64×64, so two ways to shrink it were tried:
+
+- **Vectorise, then pixelate** (the "turn vectors and photos into pixel art" video, plus the
+  storytold repos): no gain over `grid`. The video's method is only a nearest-neighbour
+  downscale, the storytold tools are Rust with no toolchain here, and squeezing 84 art px to 53
+  loses the same detail in any format. See `docs/research/2026-10-11-vector-to-pixel-art.md`.
+- **Re-render with a smaller start image**: `work/wanderer_walk_s300`, with the figure 300 px tall
+  (`work/_refs/wanderer_right_300.png`), the same seed and LoRA, 14b-i2v, 33.7 s. Wan drew the
+  pixels smaller along with the figure, so the pitch is 4.01 (spread 33%, flagged) and the figure
+  is still 38×75 art px. `post --downscale grid` refuses it. The LoRA seems to draw this figure
+  at about 75–85 art px tall whatever its size in the frame. The prompt was the stage default,
+  not the hand-written one the first run used.
+
+Not decided, picked up later. In order of the next test:
+
+1. Start from a pixel-art start image: grid-sample the view down to ~53 art px, nearest-upscale
+   it back, and see whether Wan keeps that coarser grid.
+2. Give the wanderer a 64×96 canvas.
+3. `--fit band`.
+
+`grid` is still opt-in, and #350 stays in progress.
+
+---
+
 ## 2026-11-15 — This machine renders on the shared ComfyUI
 
 - `.env` override in place: `COMFYUI_URL=http://host.docker.internal:7882`,
