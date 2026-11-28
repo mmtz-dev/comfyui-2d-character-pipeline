@@ -29,7 +29,7 @@ x-anim-common: &anim-common
     # The gatekeeper allowlist name of the ComfyUI this pipeline talks to; set
     # it when COMFYUI_URL points at a different ComfyUI (e.g. a shared one).
     - ANIM_GPU_SERVICE=${ANIM_GPU_SERVICE:-anim-pipeline-comfyui}
-    # The shared GPU gatekeeper (~/Repos/gpu-gatekeeper). A GPU stage books its
+    # The shared GPU gatekeeper (~/Repos/services/gpu-gatekeeper). A GPU stage books its
     # memory there before its first prompt (anim/gpu.py). Same host.docker.internal
     # route as ComfyUI; a Podman container would use host.containers.internal.
     - GPU_GATEKEEPER_URL=${GPU_GATEKEEPER_URL:-http://host.docker.internal:7886}

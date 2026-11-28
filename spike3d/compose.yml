@@ -16,7 +16,7 @@
 #
 # VRAM: TripoSG needs ~8 GB (upstream's floor) and ComfyUI's identity pass
 # ~14-20 GB. The two no longer need to be sequenced by hand: the run books its
-# memory from the shared GPU gatekeeper (~/Repos/gpu-gatekeeper, job profile
+# memory from the shared GPU gatekeeper (~/Repos/services/gpu-gatekeeper, job profile
 # `anim-triposg`) before the model loads. If the card is full it waits in the
 # gatekeeper's queue, and the gatekeeper frees an idle ComfyUI to make room.
 # It is still a batch job (`run --rm`), not a daemon.

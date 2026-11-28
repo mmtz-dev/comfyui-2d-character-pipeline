@@ -42,7 +42,7 @@ Usage (rootless Podman + CDI; see compose.yml and README.md)::
         --obj /work/out/knight.obj \\
         --faces 20000 --seed 42
 
-GPU sharing: the run books its memory from the shared GPU gatekeeper (~/Repos/gpu-gatekeeper,
+GPU sharing: the run books its memory from the shared GPU gatekeeper (~/Repos/services/gpu-gatekeeper,
 job profile ``anim-triposg``) after the weights are on disk and before the model loads, waits
 in its queue while the card is full, and releases it when the run ends. ``--dry-run`` checks
 the input, the GPU and the lease without loading the model (and never marks the lease loaded,
@@ -59,7 +59,7 @@ import numpy as np
 
 from PIL import Image
 
-# The shared GPU gatekeeper's client, synced from ~/Repos/gpu-gatekeeper (scripts/sync-client.sh);
+# The shared GPU gatekeeper's client, synced from ~/Repos/services/gpu-gatekeeper (scripts/sync-client.sh);
 # it sits next to this file, which puts it on sys.path.
 import gpu_lease
 

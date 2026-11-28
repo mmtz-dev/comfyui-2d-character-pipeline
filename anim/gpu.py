@@ -1,4 +1,4 @@
-"""Booking the GPU through the shared GPU gatekeeper (~/Repos/gpu-gatekeeper, Feature 6).
+"""Booking the GPU through the shared GPU gatekeeper (~/Repos/services/gpu-gatekeeper, Feature 6).
 
 The A5000 is shared with clone-studio and other projects. Before a GPU stage sends its first
 prompt to ComfyUI it books memory from the gatekeeper (http://192.168.1.158:7886), which queues

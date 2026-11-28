@@ -1454,7 +1454,7 @@ used the shared ComfyUI since 2026-11-15.
 
 The A5000 is shared with clone-studio and other projects. Every GPU stage (`base`,
 `render`, `run`, `concept`, `animate`, `clip`, `bakeoff`) books its memory from
-the shared GPU gatekeeper (`~/Repos/gpu-gatekeeper`, status page
+the shared GPU gatekeeper (`~/Repos/services/gpu-gatekeeper`, status page
 http://192.168.1.158:7886) before its first ComfyUI prompt, and gives it back when the
 stage ends, including on Cancel. While the card is full, the stage prints
 `GPU: booking ...` and waits in the gatekeeper's queue instead of running out of memory

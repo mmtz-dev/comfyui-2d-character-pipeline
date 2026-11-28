@@ -472,7 +472,7 @@ Pillow and torch.
 ## 2026-09-26 — GPU stages book memory through the shared GPU gatekeeper
 
 **What.** Every GPU stage now books its memory from the shared GPU gatekeeper
-(`~/Repos/gpu-gatekeeper`, Feature 6) before its first ComfyUI prompt and releases it when
+(`~/Repos/services/gpu-gatekeeper`, Feature 6) before its first ComfyUI prompt and releases it when
 the stage ends. The wiring is new `anim/gpu.py` plus three hooks:
 - `cli.main` wraps the stage in `gpu.stage(name)`.
 - `ComfyClient.post_prompt` calls `gpu.ensure_lease()`.

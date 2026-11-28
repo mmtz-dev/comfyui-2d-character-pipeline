@@ -61,7 +61,7 @@ Research and licences behind every choice below: **[`RESEARCH.md`](RESEARCH.md)*
 Everything runs on **Docker Desktop / CPU** except two GPU steps: TripoSG (`spike3d/compose.yml`)
 and the identity pass (`../gpu/compose.yml`), both on rootless Podman + CDI. They are ~8 GB and up
 to ~20 GB of VRAM, so on the 24 GB A5000 they don't fit side by side. The shared GPU gatekeeper
-(`~/Repos/gpu-gatekeeper`) sequences them: a TripoSG run books its memory (profile
+(`~/Repos/services/gpu-gatekeeper`) sequences them: a TripoSG run books its memory (profile
 `anim-triposg`) before its model loads, waits in the gatekeeper's queue while the card is full,
 and the gatekeeper frees an idle ComfyUI to make room. TripoSG is a batch job that exits.
 
@@ -358,7 +358,7 @@ adopted, not after.**
 | `run_triposg.py` | TripoSG inference with the non-commercial BRIA remover designed out. Refuses non-RGBA input rather than falling back. Books a GPU gatekeeper lease (`anim-triposg`) around the model; `--dry-run` checks input, GPU and lease only. |
 | `test_run_triposg.py` | The lease wiring, with fakes: booked after the weights, marked loaded after the model load, released before export. |
 | `triposg.sh` | The run wrapper: `build`, or one `podman-compose run --rm triposg ...`. |
-| `gpu_lease.py` | The GPU gatekeeper's client, synced from `~/Repos/gpu-gatekeeper` (`scripts/sync-client.sh`). Edit it there. |
+| `gpu_lease.py` | The GPU gatekeeper's client, synced from `~/Repos/services/gpu-gatekeeper` (`scripts/sync-client.sh`). Edit it there. |
 | `glb_to_obj.py` | GLB → OBJ for Mixamo, via `trimesh`. This is why no Blender image is needed. |
 | `compose.yml` | TripoSG on **rootless Podman + CDI** (`devices: nvidia.com/gpu=all`, `label=disable`), mirroring `../gpu/compose.yml`. Validated with `podman-compose config`. |
 | `Dockerfile` | The TripoSG image. Builds with Podman (compiling needs `nvcc`, not a GPU). |

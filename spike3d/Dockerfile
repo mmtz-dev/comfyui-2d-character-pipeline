@@ -100,7 +100,7 @@ RUN python -c "import diso, trimesh, pymeshlab, diffusers; print('diso/trimesh/p
 
 COPY run_triposg.py /opt/spike3d/run_triposg.py
 COPY glb_to_obj.py /opt/spike3d/glb_to_obj.py
-# The shared GPU gatekeeper's client (synced from ~/Repos/gpu-gatekeeper); run_triposg.py
+# The shared GPU gatekeeper's client (synced from ~/Repos/services/gpu-gatekeeper); run_triposg.py
 # imports it from its own directory.
 COPY gpu_lease.py /opt/spike3d/gpu_lease.py
 
