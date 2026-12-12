@@ -1,0 +1,45 @@
+# Throwaway test stack (test-harness contract v1). Started by `just up-test` as compose project
+# anim-pipeline-test-<run-id>, so it never touches the live anim-api container or another run:
+# - no `ports:`: the test copy takes no host port
+# - network `testnet` is internal: no internet, no ComfyUI, no gpu-gatekeeper
+# - the source is mounted read-only; results go to ${TH_RUN_DIR} on /mnt/scratch
+# - no model is loaded: the GPU is a threaded fake ComfyUI (tests/fixtures/fakecomfy.py)
+#
+# The image is the one the live app already uses (anim-pipeline:local, ~11 GB with torch and the
+# CUDA wheels). It is NOT built here: a fresh build downloads ~3.7 GB of wheels. up-test fails
+# with a clear message if the image is missing. The test stack never tags or removes it.
+services:
+  app:
+    image: ${ANIM_IMAGE:-anim-pipeline:local}
+    pull_policy: never
+    entrypoint: []
+    command: ["sleep", "infinity"]
+    working_dir: /work
+    environment:
+      COMFYUI_URL: http://comfyui.invalid:8188
+      GPU_GATEKEEPER_URL: http://gatekeeper.invalid:7886
+      ANIM_GPU_SERVICE: anim-pipeline-comfyui
+      # throwaway cache dirs: the source mount is read-only
+      XDG_CACHE_HOME: /tmp/cache
+      U2NET_HOME: /tmp/cache/rembg
+      CUDA_VISIBLE_DEVICES: ""
+    volumes:
+      - .:/work:ro
+      # Read-only inputs the suite is written against (same mounts as compose.yml, but :ro). Without
+      # them 18 tests skip and 2 fail on their fallbacks. Tests copy before use and write nothing here.
+      - ../../game-02-tactical-rpg/assets:/assets:ro
+      - ../../game-02-tactical-rpg/assets_src:/assets_src:ro
+      - ../../game-02-tactical-rpg:/game02:ro
+      - ${TH_RUN_DIR}/results:/results
+    tmpfs:
+      - /tmp
+    networks: [testnet]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import anim"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+networks:
+  testnet:
+    internal: true

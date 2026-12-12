@@ -1,0 +1,11 @@
+{
+  "contract": 1,
+  "project": "anim-pipeline",
+  "targets": ["test"],
+  "test_globs": ["tests/test_*.py", "tests/conftest.py"],
+  "fixture_globs": ["tests/fixtures/**"],
+  "baseline_globs": [],
+  "model_code_globs": [],
+  "openproject": "sprite-studio",
+  "main_branch": "main"
+}

@@ -1335,6 +1335,15 @@ human-editable source and the PNG `magick -remap` needs is derived from it.
 
 ## Tests
 
+**test-harness contract.** `just up-test && just test` runs the whole pytest suite unattended in a
+throwaway compose project (`anim-pipeline-test-<run-id>`): internal network with no ports, no
+internet, no ComfyUI and no gpu-gatekeeper (their URLs point at `.invalid`), the source mounted
+read-only, results in `/mnt/scratch/temp/test-harness/anim-pipeline/<run-id>/`. It reuses the
+existing `anim-pipeline:local` image (a fresh build downloads ~3.7 GB of torch/CUDA wheels, so
+`up-test` stops with a message if the image is missing) and runs CPU only: the GPU is the fake
+ComfyUI below, and the pose step runs on its test doubles. `just down-test` removes the stack. The
+live `anim-api` container is never touched. `/test-run` drives all of this.
+
 ```bash
 docker compose run --rm anim-pipeline pytest        # 729 passed, 4 skipped (2026-10-11)
 cd web && npm test                                  # 88 passed in 7 files - the editor panel's pure parts

@@ -4,6 +4,21 @@ What changed and *why*. Status lives in OpenProject, never here.
 
 ---
 
+## 2026-12-11 - on the test-harness contract
+
+Added `test-harness.json`, `compose.test.yml`, `justfile` (target: `test`) and `CLAUDE.md`, so
+`/test-run` can run the suite unattended. Why: unattended runs need a throwaway stack that cannot
+reach ComfyUI, the gatekeeper or the live `anim-api`. Decisions: the stack reuses
+`anim-pipeline:local` instead of building (a build is ~3.7 GB of wheels); the source is mounted
+`:ro` and the game-02 `assets`, `assets_src` and root are mounted `:ro` too, as `compose.yml` does.
+Without those mounts 18 tests skip and 2 fail on their fallbacks
+(`test_concept::test_existing_auto_is_the_published_sprite_upscaled_x8`,
+`test_parts_post::test_an_action_locks_every_part_pixel_to_the_base_palette`); with them they pass.
+No `e2e` (the web editor's tests are vitest, `cd web && npm test`, not in the contract) and no
+`test-gpu` (the only real-model checks are opt-in smokes that download weights).
+
+---
+
 ## 2026-11-16 — the pixel grid downscale feature (#350): the true-size wanderer still does not fit
 
 The owner compared the four versions and picked **grid, true size**. At pitch 5.65 the
